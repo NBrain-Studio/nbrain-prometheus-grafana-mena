@@ -1,0 +1,10 @@
+groups:
+  - name: nbrain_mena_sovereign_sla
+    rules:
+      - alert: ZatcaCsidExpiringSoon
+        expr: nbrain_zatca_csid_expiry_days_remaining < 14
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ZATCA Phase 2 cryptographic CSID expires in <14 days"

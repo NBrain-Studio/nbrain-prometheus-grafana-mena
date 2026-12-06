@@ -1,0 +1,54 @@
+{
+  "title": "NBrain MENA E-Invoicing, Payment Gateways & Clinical AI SLA Overview",
+  "uid": "nbrain-mena-sla-v1",
+  "schemaVersion": 39,
+  "tags": [
+    "nbrain",
+    "zatca",
+    "paymob",
+    "sama-csf",
+    "clinical-ai"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "ZATCA CSID Certificate Days Remaining",
+      "targets": [
+        {
+          "expr": "nbrain_zatca_csid_expiry_days_remaining"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "ZATCA Phase 2 Clearance p95 Latency (ms)",
+      "targets": [
+        {
+          "expr": "nbrain_zatca_clearance_p95_milliseconds"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Payment Webhook HMAC Spoof Rejections",
+      "targets": [
+        {
+          "expr": "nbrain_payment_webhook_hmac_failures_total"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "gauge",
+      "title": "Nabd Masr CXR Expected Calibration Error (ECE)",
+      "targets": [
+        {
+          "expr": "nbrain_clinical_cxr_calibration_ece"
+        }
+      ]
+    }
+  ]
+}
